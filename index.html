@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医体质测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', '宋体', sans-serif;
+            background: linear-gradient(135deg, #f8f4e9 0%, #e8f4d0 100%);
+            min-height: 100vh;
+            padding: 20px;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4c8a8' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #e8d0b3;
+            position: relative;
+        }
+        
+        .container:before {
+            content: "中医";
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 48px;
+            color: rgba(139, 0, 0, 0.05);
+            font-weight: bold;
+            font-family: 'KaiTi', '楷体', serif;
+            z-index: 0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8B0000 0%, #A52A2A 100%);
+            color: #f8ecc2;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #DAA520;
+        }
+        
+        .header:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23f8ecc2' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+        
+        .header h1 {
+            font-family: 'KaiTi', '楷体', serif;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            position: relative;
+            letter-spacing: 2px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .content {
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #fffdf6;
+            border-radius: 10px;
+            border-left: 4px solid #8B0000;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(139, 0, 0, 0.05);
+        }
+        
+        .question:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.1);
+            border-left: 4px solid #DAA520;
+        }
+        
+        .question h3 {
+            color: #8B0000;
+            margin-bottom: 15px;
+            font-family: 'KaiTi', '楷体', serif;
+            font-size: 1.1em;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #e8d0b3;
+        }
+        
+        .options {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            background: #f8f4e9;
+            border: 1px solid #e8d0b3;
+        }
+        
+        .option:hover {
+            background: #e8f4d0;
+            border-color: #8B0000;
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        
+        .option.selected {
+            background: #8B0000;
+            color: #f8ecc2;
+            border-color: #8B0000;
+        }
+        
+        .age-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e8d0b3;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #fffdf6;
+            font-family: 'KaiTi', '楷体', serif;
+        }
+        
+        .age-input:focus {
+            outline: none;
+            border-color: #8B0000;
+            box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #8B0000 0%, #A52A2A 100%);
+            color: #f8ecc2;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px auto;
+            display: block;
+            font-family: 'KaiTi', '楷体', serif;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.3);
+        }
+        
+        .btn:after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20px;
+            height: 200%;
+            background: rgba(255,255,255,0.3);
+            transform: rotate(25deg);
+            transition: all 0.4s;
+        }
+        
+        .btn:hover:after {
+            left: 120%;
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result {
+            display: none;
+            background: #fffdf6;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid #e8d0b3;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .result:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238B0000' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+        
+        .result h2 {
+            color: #8B0000;
+            font-family: 'KaiTi', '楷体', serif;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2em;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .result h2:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #DAA520, transparent);
+        }
+        
+        .constitution-type {
+            background: linear-gradient(to right, #fffdf6 0%, #f8f4e9 100%);
+            border-left: 5px solid #8B0000;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(139, 0, 0, 0.05);
+        }
+        
+        .constitution-type h3 {
+            color: #8B0000;
+            font-family: 'KaiTi', '楷体', serif;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #e8d0b3;
+        }
+        
+        .score-bar {
+            background: #e8d0b3;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+            position: relative;
+        }
+        
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8B0000 0%, #DAA520 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .recommendations {
+            background: linear-gradient(to bottom, #f8f4e9 0%, #e8f4d0 100%);
+            border: 1px solid #e8d0b3;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            position: relative;
+        }
+        
+        .recommendations h3 {
+            color: #8B0000;
+            font-family: 'KaiTi', '楷体', serif;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .recommendations ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .recommendations li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            border-bottom: 1px dashed #e8d0b3;
+        }
+        
+        .recommendations li:last-child {
+            border-bottom: none;
+        }
+        
+        .recommendations li:before {
+            content: "★";
+            position: absolute;
+            left: 0;
+            color: #DAA520;
+            font-size: 1.2em;
+        }
+        
+        .progress-bar {
+            background: #e8d0b3;
+            height: 8px;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8B0000 0%, #DAA520 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+        
+        .progress-fill:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .warning {
+            background: linear-gradient(to right, #fff9e6 0%, #fff3cd 100%);
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .options {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .option {
+                width: 100%;
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>中医体质测试</h1>
+            <p>根据《中医体质分类与判定》标准</p>
+        </div>
+        
+        <div class="content">
+            <div class="warning">
+                <strong>注意事项：</strong>请根据您近一年的体验和感觉，选择最符合您实际情况的答案。本测试仅供参考，不能替代专业医师诊断。
+            </div>
+            
+            <form id="testForm">
+                <!-- 问题1：年龄 -->
+                <div class="question fade-in">
+                    <h3>1. 您的年龄为？</h3>
+                    <input type="number" class="age-input" id="age" min="1" max="120" placeholder="请输入您的年龄（岁）" required>
+                </div>
+                
+                <!-- 问题2：如实回答承诺 -->
+                <div class="question fade-in">
+                    <h3>2. 您确认将如实回答下列问题？</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectRadio(this)">
+                            <input type="radio" name="q2" value="A" id="q2A" required>
+                            <label for="q2A">A. 是</label>
+                        </div>
+                        <div class="option" onclick="selectRadio(this)">
+                            <input type="radio" name="q2" value="B" id="q2B">
+                            <label for="q2B">B. 否</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 问题3-36 -->
+                <div id="questionsContainer"></div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <button type="submit" class="btn" id="submitBtn">生成测试结果</button>
+            </form>
+            
+            <div class="result" id="result">
+                <!-- 结果将在这里显示 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 问题数据
+        const questions = [
+            { id: 3, text: "您容易气短（呼吸短促，接不上气）吗？" },
+            { id: 4, text: "您的皮肤一晒就红，并出现斑点吗？" },
+            { id: 5, text: "您面部或鼻部有油腻感或者油光发亮吗？" },
+            { id: 6, text: "您容易精神紧张、焦虑不安吗？" },
+            { id: 7, text: "您腰部饱满松软吗？" },
+            { id: 8, text: "您能适应外界自然和社会环境的变化吗？" },
+            { id: 9, text: "您容易过敏（对药物、食物、气味、花粉或在季节交替、气候变化时）吗？" },
+            { id: 10, text: "您手脚发凉吗？" },
+            { id: 11, text: "您咽喉部有异物感且吐之不出、咽之不下吗？" },
+            { id: 12, text: "您容易便秘或大便干燥吗？" },
+            { id: 13, text: "您比一般人耐受不了寒冷（冬天怕冷穿得多、易生冻疮等）吗？" },
+            { id: 14, text: "您带下色黄（白带颜色发黄）吗？" },
+            { id: 15, text: "您患生疮疡或者疮疖吗？" },
+            { id: 16, text: "您说话声音低弱无力吗？" },
+            { id: 17, text: "您容易忘事（健忘）吗？" },
+            { id: 18, text: "您感到闷闷不乐、情绪低沉吗？" },
+            { id: 19, text: "您比别人容易患感冒吗？" },
+            { id: 20, text: "您容易失眠吗？" },
+            { id: 21, text: "您容易疲乏吗？" },
+            { id: 22, text: "您面色晦暗，或容易出现斑印吗？" },
+            { id: 23, text: "您感到手脚心发热吗？" },
+            { id: 24, text: "您平时痰多，特别是咽喉部总感到有痰堵着吗？" },
+            { id: 25, text: "您活动量稍大就容易出汗吗？" },
+            { id: 26, text: "您的皮肤常在不知不觉中出现青紫瘀斑（皮下出血）吗？" },
+            { id: 27, text: "您胃脘部、背部或腰膝部怕冷吗？" },
+            { id: 28, text: "您感到身体沉重不轻松不爽快吗？" },
+            { id: 29, text: "您两眼部有细微红丝吗？" },
+            { id: 30, text: "您感到怕冷，衣服比别人穿得多吗？" },
+            { id: 31, text: "您大便黏滞不爽，有解不尽的感觉吗？" },
+            { id: 32, text: "您多愁善感、感情脆弱吗？" },
+            { id: 33, text: "您容易感到害怕或受到惊吓吗？" },
+            { id: 34, text: "您有眼部油脂分泌多的现象吗？" },
+            { id: 35, text: "您感到胸闷或腹部胀满吗？" },
+            { id: 36, text: "您感到口苦或嘴里有异味吗？" }
+        ];
+        
+        // 体质分类标准
+        const constitutionTypes = {
+            '平和质': {
+                questions: [8],
+                score: 0,
+                description: '阴阳气血调和，以体态适中、面色润泽、精力充沛等为主要特征',
+                characteristics: ['体形匀称健壮', '面色润泽', '头发稠密有光泽', '目光有神', '鼻色明润', '嗅觉通利', '唇色红润', '不易疲劳', '精力充沛', '耐受寒热', '睡眠良好', '胃纳佳', '二便正常', '性格随和开朗'],
+                suggestions: {
+                    diet: ['饮食宜清淡', '食物多样化', '不偏食', '不过饱过饥'],
+                    lifestyle: ['起居有常', '劳逸结合', '保持心情舒畅'],
+                    exercise: ['可选择任何运动方式', '保持适度运动量', '如太极拳、八段锦、散步等']
+                }
+            },
+            '气虚质': {
+                questions: [3, 16, 19, 21, 25],
+                score: 0,
+                description: '元气不足，以疲乏、气短、自汗等气虚表现为主要特征',
+                characteristics: ['肌肉松软不实', '平素语音低弱', '气短懒言', '容易疲乏', '精神不振', '易出汗', '舌淡红', '舌边有齿痕', '脉弱'],
+                suggestions: {
+                    diet: ['多食益气健脾食物', '如黄豆、白扁豆、鸡肉、泥鳅、香菇、大枣、桂圆、蜂蜜等'],
+                    lifestyle: ['避免过度劳累', '避免剧烈运动', '避免熬夜', '注意保暖'],
+                    exercise: ['选择柔和运动', '如太极拳、八段锦、散步', '避免强运动', '可按摩足三里穴']
+                }
+            },
+            '阳虚质': {
+                questions: [10, 13, 27, 30],
+                score: 0,
+                description: '阳气不足，以畏寒怕冷、手足不温等虚寒表现为主要特征',
+                characteristics: ['肌肉松软不实', '平素畏冷', '手足不温', '喜热饮食', '精神不振', '舌淡胖嫩', '脉沉迟'],
+                suggestions: {
+                    diet: ['多食温阳食物', '如羊肉、狗肉、韭菜、生姜等', '少食生冷', '少饮凉茶'],
+                    lifestyle: ['避寒就温', '注意保暖', '尤其是足下、背部及下腹丹田部位', '保持充足睡眠'],
+                    exercise: ['选择温暖环境运动', '如日光浴、温泉浴', '可艾灸关元、足三里', '按摩气海、足三里']
+                }
+            },
+            '阴虚质': {
+                questions: [12, 20, 23],
+                score: 0,
+                description: '阴液亏少，以口燥咽干、手足心热等虚热表现为主要特征',
+                characteristics: ['体形偏瘦', '手足心热', '口燥咽干', '鼻微干', '喜冷饮', '大便干燥', '舌红少津', '脉细数'],
+                suggestions: {
+                    diet: ['多食甘凉滋润食物', '如瘦猪肉、鸭肉、荸荠、银耳、百合、梨等', '少食性温燥热食物'],
+                    lifestyle: ['保持充足睡眠', '避免熬夜', '避免剧烈运动', '避免高温下工作'],
+                    exercise: ['选择中小强度运动', '如太极拳、气功、八段锦', '控制出汗量', '及时补充水分']
+                }
+            },
+            '痰湿质': {
+                questions: [5, 7, 24, 28, 31, 35],
+                score: 0,
+                description: '痰湿凝聚，以形体肥胖、腹部肥满、口黏苔腻等痰湿表现为主要特征',
+                characteristics: ['体形肥胖', '腹部肥满松软', '面部皮肤油脂较多', '多汗且黏', '胸闷', '痰多', '口黏腻或甜', '喜食肥甘甜黏', '苔腻', '脉滑'],
+                suggestions: {
+                    diet: ['多食健脾利湿食物', '如白萝卜、海带、冬瓜、薏苡仁、荷叶等', '少食肥甘厚味', '少饮酒'],
+                    lifestyle: ['居住环境宜干燥', '避免潮湿', '保持规律作息', '定期检查血糖、血脂、血压'],
+                    exercise: ['坚持长期运动', '如散步、慢跑、球类、游泳', '活动量逐渐增强', '让疏松的皮肉结实致密']
+                }
+            },
+            '湿热质': {
+                questions: [5, 14, 15, 31, 34, 36],
+                score: 0,
+                description: '湿热内蕴，以面垢油光、口苦、苔黄腻等湿热表现为主要特征',
+                characteristics: ['形体中等或偏瘦', '面垢油光', '易生痤疮', '口苦口干', '身重困倦', '大便黏滞不畅或燥结', '小便短黄', '男性易阴囊潮湿', '女性易带下增多', '舌质偏红', '苔黄腻', '脉滑数'],
+                suggestions: {
+                    diet: ['多食清热利湿食物', '如薏苡仁、莲子、茯苓、绿豆、鸭肉、海带、冬瓜、苦瓜等', '少食辛温食物'],
+                    lifestyle: ['戒烟限酒', '避免熬夜', '避免过度劳累', '保持二便通畅'],
+                    exercise: ['选择大强度运动', '如中长跑、游泳、爬山、球类', '消耗多余热量']
+                }
+            },
+            '血瘀质': {
+                questions: [22, 26, 29],
+                score: 0,
+                description: '血行不畅，以肤色晦黯、舌质紫黯等血瘀表现为主要特征',
+                characteristics: ['胖瘦均见', '肤色晦黯', '色素沉着', '容易出现瘀斑', '口唇黯淡', '舌黯或有瘀点', '舌下络脉紫黯或增粗', '脉涩'],
+                suggestions: {
+                    diet: ['多食活血化瘀食物', '如山楂、桃仁、黑豆、海带、紫菜、红糖、醋等', '少食肥甘厚味'],
+                    lifestyle: ['起居有规律', '保持充足睡眠', '不可过度劳累', '保持心情舒畅'],
+                    exercise: ['选择有助气血运行运动', '如太极拳、八段锦、长距离步行', '可按摩膻中、血海、内关']
+                }
+            },
+            '气郁质': {
+                questions: [6, 11, 18, 32, 33, 35],
+                score: 0,
+                description: '气机郁滞，以神情抑郁、忧虑脆弱等气郁表现为主要特征',
+                characteristics: ['形体瘦者为多', '神情抑郁', '情感脆弱', '烦闷不乐', '舌淡红', '苔薄白', '脉弦'],
+                suggestions: {
+                    diet: ['多食行气解郁食物', '如小麦、蒿子秆、洋葱、苦瓜、刀豆、玫瑰花、茉莉花等', '少食收敛酸涩食物'],
+                    lifestyle: ['保持乐观心态', '多参加社交活动', '听轻松音乐', '多旅行'],
+                    exercise: ['选择较大强度运动', '如跑步、登山、球类、武术', '促进气血流通', '可按摩合谷、太冲']
+                }
+            },
+            '特禀质': {
+                questions: [4, 9],
+                score: 0,
+                description: '先天失常，以生理缺陷、过敏反应等为主要特征',
+                characteristics: ['过敏体质者常见哮喘、风团、咽痒、鼻塞、喷嚏等', '患遗传性疾病者有垂直遗传、先天性、家族性特征', '患胎传性疾病者具有母体影响胎儿个体生长发育及相关疾病等特征'],
+                suggestions: {
+                    diet: ['清淡均衡', '荤素搭配', '避免致敏食物', '如荞麦、蚕豆、白扁豆、牛肉、鹅肉、鲤鱼、虾、蟹、茄子、酒、辣椒、浓茶、咖啡等'],
+                    lifestyle: ['保持室内清洁', '避免接触致敏原', '保持充足睡眠', '增强免疫力', '注意身体异常变化', '及时就医'],
+                    exercise: ['选择温和运动', '避免剧烈运动', '注意运动环境', '避免在花粉、尘螨多的环境运动']
+                }
+            }
+        };
+        
+        // 生成问题
+        function generateQuestions() {
+            const container = document.getElementById('questionsContainer');
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question fade-in';
+                questionDiv.innerHTML = `
+                    <h3>${q.id}. ${q.text}</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectRadio(this)">
+                            <input type="radio" name="q${q.id}" value="A" id="q${q.id}A" required>
+                            <label for="q${q.id}A">A. 从不</label>
+                        </div>
+                        <div class="option" onclick="selectRadio(this)">
+                            <input type="radio" name="q${q.id}" value="B" id="q${q.id}B">
+                            <label for="q${q.id}B">B. 偶尔</label>
+                        </div>
+                        <div class="option" onclick="selectRadio(this)">
+                            <input type="radio" name="q${q.id}" value="C" id="q${q.id}C">
+                            <label for="q${q.id}C">C. 经常</label>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+        
+        // 选择单选框
+        function selectRadio(element) {
+            const radio = element.querySelector('input[type="radio"]');
+            radio.checked = true;
+            
+            // 移除同一问题的其他选中状态
+            const question = element.closest('.question');
+            question.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            
+            // 添加选中状态
+            element.classList.add('selected');
+            
+            // 更新进度条
+            updateProgress();
+            
+            // 自动滚动到下一个问题
+            const nextQuestion = question.nextElementSibling;
+            if (nextQuestion && nextQuestion.classList.contains('question')) {
+                setTimeout(() => {
+                    nextQuestion.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 300);
+            }
+        }
+        
+        // 更新进度条
+        function updateProgress() {
+            const totalQuestions = 36;
+            let answeredQuestions = 0;
+            
+            // 检查年龄是否填写
+            if (document.getElementById('age').value) {
+                answeredQuestions++;
+            }
+            
+            // 检查问题2-36是否回答
+            for (let i = 2; i <= 36; i++) {
+                if (document.querySelector(`input[name="q${i}"]:checked`)) {
+                    answeredQuestions++;
+                }
+            }
+            
+            const progress = (answeredQuestions / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // 更新提交按钮状态
+            const submitBtn = document.getElementById('submitBtn');
+            if (answeredQuestions === totalQuestions) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '生成测试结果';
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.textContent = `请完成所有问题 (${answeredQuestions}/${totalQuestions})`;
+            }
+        }
+        
+        // 监听年龄输入
+        document.getElementById('age').addEventListener('input', updateProgress);
+        
+        // 生成问题
+        generateQuestions();
+        
+        // 表单提交
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取年龄
+            const age = parseInt(document.getElementById('age').value);
+            
+            // 计算各体质得分
+            Object.keys(constitutionTypes).forEach(type => {
+                constitutionTypes[type].score = 0;
+                constitutionTypes[type].questions.forEach(qNum => {
+                    const answer = document.querySelector(`input[name="q${qNum}"]:checked`);
+                    if (answer) {
+                        const value = answer.value;
+                        if (value === 'A') constitutionTypes[type].score += 1;
+                        else if (value === 'B') constitutionTypes[type].score += 2;
+                        else if (value === 'C') constitutionTypes[type].score += 3;
+                    }
+                });
+                
+                // 计算平均分
+                if (constitutionTypes[type].questions.length > 0) {
+                    constitutionTypes[type].score = constitutionTypes[type].score / constitutionTypes[type].questions.length;
+                }
+            });
+            
+            // 判断是否平和质
+            let isPeaceful = true;
+            let totalScore = 0;
+            
+            Object.keys(constitutionTypes).forEach(type => {
+                if (type !== '平和质') {
+                    totalScore += constitutionTypes[type].score;
+                    if (constitutionTypes[type].score >= 2) {
+                        isPeaceful = false;
+                    }
+                }
+            });
+            
+            // 如果总分较低且各体质得分都不高，则判定为平和质
+            if (totalScore <= 8 && isPeaceful) {
+                constitutionTypes['平和质'].score = 3;
+            } else {
+                constitutionTypes['平和质'].score = 0;
+            }
+            
+            // 找出主要体质类型
+            const sortedTypes = Object.entries(constitutionTypes)
+                .sort((a, b) => b[1].score - a[1].score)
+                .filter(type => type[1].score >= 2);
+            
+            // 显示结果
+            showResult(sortedTypes, age);
+        });
+        
+        // 显示结果
+        function showResult(sortedTypes, age) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            
+            let html = `
+                <h2>您的中医体质测试结果</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 20px;">测试年龄：${age}岁</p>
+            `;
+            
+            if (sortedTypes.length === 0) {
+                html += `
+                    <div class="constitution-type">
+                        <h3>🌿 平和质（主要体质）</h3>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: 75%">
+                                <span>典型平和质</span>
+                            </div>
+                        </div>
+                        <p><strong>总体特征：</strong>${constitutionTypes['平和质'].description}</p>
+                        <p><strong>形体特征：</strong>${constitutionTypes['平和质'].characteristics.join('、')}</p>
+                    </div>
+                `;
+            } else {
+                // 显示主要体质
+                const mainType = sortedTypes[0];
+                html += `
+                    <div class="constitution-type">
+                        <h3>🔍 ${mainType[0]}（主要体质）</h3>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: ${Math.min(mainType[1].score * 33, 100)}%">
+                                <span>得分：${mainType[1].score.toFixed(1)}</span>
+                            </div>
+                        </div>
+                        <p><strong>总体特征：</strong>${mainType[1].description}</p>
+                        <p><strong>常见表现：</strong>${mainType[1].characteristics.join('、')}</p>
+                    </div>
+                `;
+                
+                // 显示次要体质
+                if (sortedTypes.length > 1) {
+                    html += `<h3 style="margin-top: 20px; color: #666;">次要体质倾向：</h3>`;
+                    for (let i = 1; i < Math.min(sortedTypes.length, 4); i++) {
+                        const type = sortedTypes[i];
+                        html += `
+                            <div class="constitution-type" style="opacity: 0.9;">
+                                <h3>${type[0]}</h3>
+                                <div class="score-bar">
+                                    <div class="score-fill" style="width: ${Math.min(type[1].score * 33, 100)}%">
+                                        <span>得分：${type[1].score.toFixed(1)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+                
+                // 显示所有体质详细得分
+                html += `
+                    <details style="margin-top: 20px;">
+                        <summary style="cursor: pointer; color: #667eea; font-weight: bold;">查看所有体质详细得分</summary>
+                        <div style="margin-top: 10px;">
+                `;
+                
+                Object.entries(constitutionTypes).forEach(type => {
+                    html += `
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <span>${type[0]}：</span>
+                            <div style="flex: 1; margin: 0 10px; background: #e0e0e0; height: 8px; border-radius: 4px; overflow: hidden;">
+                                <div style="width: ${Math.min(type[1].score * 33, 100)}%; height: 100%; background: #667eea;"></div>
+                            </div>
+                            <span style="font-weight: bold;">${type[1].score.toFixed(1)}</span>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                    </details>
+                `;
+            }
+            
+            // 生成个性化建议
+            const mainConstitution = sortedTypes.length > 0 ? sortedTypes[0][0] : '平和质';
+            const recommendations = generateRecommendations(mainConstitution, age);
+            
+            html += `
+                <div class="recommendations">
+                    <h3>🎯 个性化健康建议</h3>
+                    <ul>
+                        ${recommendations.map(rec => `<li>${rec}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="warning" style="margin-top: 20px;">
+                    <strong>重要提醒：</strong>本测试结果仅供参考，不能替代专业中医师的诊断。如有健康问题，请咨询专业医师。
+                </div>
+            `;
+            
+            resultDiv.innerHTML = html;
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+            
+            // 添加重新测试按钮
+            const resetBtn = document.createElement('button');
+            resetBtn.className = 'btn';
+            resetBtn.textContent = '重新测试';
+            resetBtn.style.marginTop = '20px';
+            resetBtn.onclick = function() {
+                location.reload();
+            };
+            resultDiv.appendChild(resetBtn);
+        }
+        
+        // 生成个性化建议
+        function generateRecommendations(constitutionType, age) {
+            const baseSuggestions = constitutionTypes[constitutionType].suggestions;
+            const recommendations = [];
+            
+            // 根据年龄段添加建议
+            if (age < 30) {
+                recommendations.push('【青年期调护】作息规律，避免熬夜，节制房事，培养良好生活习惯');
+            } else if (age >= 30 && age < 50) {
+                recommendations.push('【中年期调护】注意劳逸结合，定期体检，预防慢性疾病，保持心态平和');
+            } else if (age >= 50) {
+                recommendations.push('【中老年期调护】重视养生保健，适度运动，定期体检，预防骨质疏松和心血管疾病');
+            }
+            
+            // 基础体质建议
+            recommendations.push(`【饮食调养】${baseSuggestions.diet.join('、')}`);
+            recommendations.push(`【生活起居】${baseSuggestions.lifestyle.join('、')}`);
+            recommendations.push(`【运动锻炼】${baseSuggestions.exercise.join('、')}`);
+            
+            // 季节调养通用建议
+            recommendations.push('【四季调养】春季防风，夏季防暑湿，秋季防燥，冬季防寒。根据节气变化调整作息和饮食');
+            
+            // 情志调养通用建议
+            recommendations.push('【情志调养】保持心情舒畅，避免过度情绪波动。培养兴趣爱好，适当放松心情');
+            
+            // 个体化穴位保健建议
+            const acupointSuggestions = {
+                '气虚质': '可按摩足三里、气海、关元等穴位，每日1-2次，每次3-5分钟',
+                '阳虚质': '可艾灸关元、命门、足三里等穴位，每周2-3次，每次15-20分钟',
+                '阴虚质': '可按摩三阴交、太溪、照海等穴位，每日1-2次，每次3-5分钟',
+                '痰湿质': '可按摩丰隆、足三里、阴陵泉等穴位，每日1-2次，每次3-5分钟',
+                '湿热质': '可按摩曲池、阴陵泉、大椎等穴位，每日1-2次，每次3-5分钟',
+                '血瘀质': '可按摩血海、膈俞、太冲等穴位，每日1-2次，每次3-5分钟',
+                '气郁质': '可按摩太冲、合谷、膻中等穴位，每日1-2次，每次3-5分钟',
+                '特禀质': '可按摩足三里、肺俞、脾俞等穴位，每日1-2次，每次3-5分钟',
+                '平和质': '可按摩足三里、关元等保健穴位，每日1次，每次3-5分钟'
+            };
+            recommendations.push(`【穴位保健】${acupointSuggestions[constitutionType]}`);
+            
+            return recommendations;
+        }
+        
+        // 页面加载完成后的动画
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.question').forEach((q, index) => {
+                setTimeout(() => {
+                    q.style.opacity = '1';
+                    q.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
